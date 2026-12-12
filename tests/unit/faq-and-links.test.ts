@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { extractFaqsFromMdx } from '@/lib/faq';
-import { rewritePostHref } from '@/lib/remark-links';
-import { withBase } from '@/lib/site';
+import { extractFaqsFromMdx } from '~/lib/faq';
+import { rewritePostHref } from '~/lib/remark-links';
+import { withBase } from '~/lib/site';
 
 describe('extractFaqsFromMdx', () => {
   it('extracts questions and plain-text answers under Frequently asked questions', () => {

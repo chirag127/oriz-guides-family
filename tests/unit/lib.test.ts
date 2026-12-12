@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { GLOSSARY } from '@/lib/glossary';
-import { paginate, relatedPosts } from '@/lib/related';
-import { splitText } from '@/lib/remark-glossary';
-import { absoluteUrl, listingRoute, publicPath, route, toolUrl } from '@/lib/site';
-import { CATEGORIES, findSubcategory, slugTitle } from '@/lib/taxonomy';
+import { GLOSSARY } from '~/lib/glossary';
+import { paginate, relatedPosts } from '~/lib/related';
+import { splitText } from '~/lib/remark-glossary';
+import { absoluteUrl, listingRoute, publicPath, route, toolUrl } from '~/lib/site';
+import { CATEGORIES, findSubcategory, slugTitle } from '~/lib/taxonomy';
 
 describe('site URLs', () => {
   it('builds routes with leading and trailing slashes', () => {

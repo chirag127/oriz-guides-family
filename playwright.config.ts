@@ -11,14 +11,9 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4336',
     trace: 'on-first-retry',
   },
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-  ],
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'node scripts/serve-out.ts',
+    command: 'npx astro preview --host 127.0.0.1 --port 4336',
     url: 'http://127.0.0.1:4336/blog/family/',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

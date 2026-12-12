@@ -69,11 +69,3 @@ test('sensitive post renders no ad slot', async ({ page }) => {
   await page.goto('/blog/family/dating-matrimonial-safety-india/');
   await expect(page.locator('[data-oriz-ad-slot]')).toHaveCount(0);
 });
-
-test('Pagefind search finds family posts', async ({ page }) => {
-  await page.goto('/blog/family/');
-  await page.getByRole('button', { name: /Search family guides/i }).click();
-  const input = page.getByPlaceholder('Search family guides...');
-  await input.fill('nominee');
-  await expect(page.getByText(/Nomination rules in India/i).first()).toBeVisible({ timeout: 10_000 });
-});

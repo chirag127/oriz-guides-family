@@ -1,0 +1,19 @@
+---
+import { GLOSSARY } from '~/lib/glossary';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const entry = GLOSSARY.find((item) => item.id === id);
+const popoverId = `gloss-${id}`;
+---
+{entry ? (
+  <>
+    <button type="button" popovertarget={popoverId} title={entry.definition} class="cursor-help border-0 bg-transparent p-0 font-[inherit] text-[length:inherit] text-inherit underline decoration-dotted underline-offset-4 hover:decoration-solid"><slot /></button>
+    <span id={popoverId} popover="auto" role="tooltip" class="m-auto max-w-sm rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg">
+      <strong class="block">{entry.terms[0]}</strong>
+      <span class="mt-1 block">{entry.definition}</span>
+    </span>
+  </>
+) : <slot />}

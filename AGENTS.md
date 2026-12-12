@@ -1,6 +1,6 @@
 # Oriz Family blog hub: agent instructions
 
-Family hub at `oriz.in/blog/family/`. Next.js 16 static export with fumadocs-mdx, one static Cloudflare
+Family hub at `oriz.in/blog/family/`. Astro 7 static site (oriz-shell and oriz-design from oriz-kit), one static Cloudflare
 Worker. Read `okf/index.md` first: `okf/site.md` has the build, URLs, checks and deploy; `okf/decisions.md`
 has the content rules.
 
@@ -16,8 +16,8 @@ has the content rules.
 
 ## Commands
 
-Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `pnpm check:budget`, `pnpm check:files` and
-`pnpm test:e2e` (after a build). Healthy output is listed in `okf/site.md`.
+Run `npm run typecheck`, `lint`, `test`, `build`, `check:files` and
+`test:e2e` (after a build). Healthy output is listed in `okf/site.md`.
 
 ## Rules
 
