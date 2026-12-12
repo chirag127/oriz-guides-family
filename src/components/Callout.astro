@@ -1,4 +1,6 @@
 ---
+import { Alert, AlertDescription, AlertTitle } from '@chirag127/oriz-shell/ui/alert';
+
 type CalloutType = 'not-advice' | 'tip' | 'warning' | 'info';
 
 const STYLES: Record<CalloutType, { label: string; className: string }> = {
@@ -27,7 +29,7 @@ interface Props {
 const { type = 'info', title } = Astro.props;
 const style = STYLES[(type in STYLES ? type : 'info') as CalloutType];
 ---
-<aside role="note" data-callout={type} class={`not-prose my-6 rounded-lg border-l-4 px-4 py-3 text-[0.95rem] leading-relaxed ${style.className}`}>
-  <p class="m-0 font-semibold">{title ?? style.label}</p>
-  <div class="mt-1 [&>p]:my-1"><slot /></div>
-</aside>
+<Alert role="note" data-callout={type} className={`not-prose my-6 rounded-lg border-l-4 text-[0.95rem] leading-relaxed ${style.className}`}>
+  <AlertTitle className="font-semibold">{title ?? style.label}</AlertTitle>
+  <AlertDescription className="text-inherit [&>p]:my-1"><slot /></AlertDescription>
+</Alert>

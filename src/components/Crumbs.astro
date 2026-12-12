@@ -1,16 +1,20 @@
 ---
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@chirag127/oriz-shell/ui/breadcrumb';
+
 interface Props {
   items: { title: string; href?: string }[];
 }
 const { items } = Astro.props;
 ---
-<nav aria-label="Breadcrumb" class="mb-3 text-sm text-muted-foreground">
-  <ol class="flex flex-wrap items-center gap-1.5">
+<Breadcrumb className="mb-3" aria-label="Breadcrumb">
+  <BreadcrumbList>
     {items.map((item, i) => (
-      <li class="inline-flex items-center gap-1.5">
-        {i > 0 && <span aria-hidden="true">/</span>}
-        {item.href ? <a href={item.href} class="hover:text-foreground hover:underline">{item.title}</a> : <span aria-current="page" class="font-medium text-foreground">{item.title}</span>}
-      </li>
+      <>
+        {i > 0 && <BreadcrumbSeparator />}
+        <BreadcrumbItem>
+          {item.href ? <BreadcrumbLink href={item.href}>{item.title}</BreadcrumbLink> : <BreadcrumbPage>{item.title}</BreadcrumbPage>}
+        </BreadcrumbItem>
+      </>
     ))}
-  </ol>
-</nav>
+  </BreadcrumbList>
+</Breadcrumb>

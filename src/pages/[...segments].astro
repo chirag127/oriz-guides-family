@@ -1,4 +1,6 @@
 ---
+import { badgeVariants } from '@chirag127/oriz-shell/ui/badge';
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
 import { render } from 'astro:content';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -179,7 +181,7 @@ const components = { Callout, Chart, GlossaryTerm, Mermaid, ToolLink, table: Tab
       {!listing.sub && (
         <ul class="mt-6 flex list-none flex-wrap gap-2 p-0">
           {listing.cat.subcategories.map((s) => (
-            <li><a href={base(listingRoute(listing.cat.slug, s.slug))} class="inline-block rounded-full border px-3 py-1 text-sm hover:bg-muted">{s.title}</a></li>
+            <li><a href={base(listingRoute(listing.cat.slug, s.slug))} class={badgeVariants({ variant: 'outline' }) + ' h-auto px-3 py-1 text-sm'}>{s.title}</a></li>
           ))}
         </ul>
       )}
@@ -194,9 +196,9 @@ const components = { Callout, Chart, GlossaryTerm, Mermaid, ToolLink, table: Tab
         <nav aria-label="Pagination" class="mt-8 flex flex-wrap items-center gap-2">
           {Array.from({ length: props.totalPages }, (_, i) => i + 1).map((n) =>
             n === props.page ? (
-              <span aria-current="page" class="grid size-9 place-items-center rounded-md bg-primary text-sm text-primary-foreground">{n}</span>
+              <span aria-current="page" class={buttonVariants({ variant: 'default', size: 'icon' })}>{n}</span>
             ) : (
-              <a href={pageHref(n)} class="grid size-9 place-items-center rounded-md border text-sm hover:bg-muted">{n}</a>
+              <a href={pageHref(n)} class={buttonVariants({ variant: 'outline', size: 'icon' })}>{n}</a>
             ),
           )}
         </nav>
